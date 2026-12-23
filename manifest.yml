@@ -1,0 +1,50 @@
+modules:
+  confluence:spacePage:
+    - key: clearglossary-space-page
+      resource: space-page-ui
+      render: native
+      resolver:
+        function: clearglossary-resolver
+      title: ClearGlossary — Team Glossary
+      route: clearglossary
+  confluence:contentBylineItem:
+    - key: clearglossary-page-byline
+      resource: page-byline-ui
+      render: native
+      resolver:
+        function: clearglossary-resolver
+      title: Glossary Terms on Page
+      tooltip: Detect and view glossary terms and acronyms used on this Confluence page
+  macro:
+    - key: clearglossary-term-card
+      resource: term-card-ui
+      render: native
+      resolver:
+        function: clearglossary-resolver
+      title: ClearGlossary Term Card
+      description: Embed a clean definition card for any team glossary term or acronym
+      config:
+        resource: term-card-config-ui
+        render: native
+  function:
+    - key: clearglossary-resolver
+      handler: index.handler
+resources:
+  - key: space-page-ui
+    path: src/frontend/spacePage.tsx
+  - key: page-byline-ui
+    path: src/frontend/pageByline.tsx
+  - key: term-card-ui
+    path: src/frontend/termCardMacro.tsx
+  - key: term-card-config-ui
+    path: src/frontend/termCardConfig.tsx
+permissions:
+  scopes:
+    - read:confluence-content.all
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

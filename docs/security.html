@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security & Architecture — ClearGlossary for Confluence Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A–Z</span>
+        <span>ClearGlossary</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html" aria-current="page">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <span class="badge">Runs on Atlassian</span>
+    <h1>Security &amp; Architecture</h1>
+    <p class="lead">ClearGlossary is built 100% on Atlassian Forge with zero external servers, zero third-party databases, and zero outbound data egress.</p>
+
+    <h2>Architecture Overview</h2>
+    <ul>
+      <li><strong>Runtime:</strong> Atlassian Forge Node.js 24 runtime hosted exclusively inside Atlassian Cloud.</li>
+      <li><strong>Storage:</strong> All glossary terms and metadata are persisted in Atlassian Forge Storage (<code>storage:app</code>), scoped per Confluence site and space.</li>
+      <li><strong>API Access:</strong> Page scanning uses <code>asUser().requestConfluence()</code> against Confluence Cloud REST API v2, respecting the viewing user's Confluence page permissions at all times.</li>
+      <li><strong>External Egress:</strong> None. The manifest declares zero external fetch domains and zero remote endpoints.</li>
+    </ul>
+
+    <h2>Data Residency &amp; Compliance</h2>
+    <p>Because ClearGlossary uses Forge Hosted Storage exclusively and makes no outbound network calls, your glossary data inherits Atlassian Cloud's encryption at rest, encryption in transit, and Forge data residency controls.</p>
+
+    <h2>CSV Formula-Injection Protection</h2>
+    <p>Exported CSV files automatically prefix cells starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, or carriage return with a single quote so spreadsheet applications never execute untrusted formulas.</p>
+
+    <h2>Reporting a Security Issue</h2>
+    <p>Please report any security concern to <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>. We acknowledge reports within 24 business hours.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Pedro Carvalho · Day in Portugal · ClearGlossary for Confluence Cloud</div>
+      <div class="footer-links">
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C66E4"/>
+      <stop offset="100%" stop-color="#0052CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#cg-bg)"/>
+  <!-- Open Glossary Book Card -->
+  <rect x="96" y="108" width="320" height="296" rx="28" fill="#FFFFFF"/>
+  <!-- Top Accent Header Bar -->
+  <rect x="96" y="108" width="320" height="64" rx="28" fill="#E9F2FF"/>
+  <rect x="96" y="144" width="320" height="28" fill="#E9F2FF"/>
+  <!-- A-Z Pill in header -->
+  <rect x="128" y="124" width="76" height="32" rx="16" fill="#0052CC"/>
+  <text x="166" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">A–Z</text>
+  <!-- Verified green dot badge in header -->
+  <rect x="292" y="124" width="92" height="32" rx="16" fill="#DCFFF1"/>
+  <text x="338" y="145" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#216E4E">VERIFIED</text>
+  <!-- Term Entry 1 -->
+  <rect x="128" y="196" width="84" height="22" rx="6" fill="#172B4D"/>
+  <rect x="224" y="200" width="72" height="14" rx="7" fill="#DFE1E6"/>
+  <rect x="128" y="230" width="256" height="14" rx="7" fill="#B3BAC5"/>
+  <rect x="128" y="254" width="212" height="14" rx="7" fill="#DFE1E6"/>
+  <!-- Divider -->
+  <rect x="128" y="288" width="256" height="2" fill="#EBECF0"/>
+  <!-- Term Entry 2 -->
+  <rect x="128" y="308" width="104" height="22" rx="6" fill="#0C66E4"/>
+  <rect x="244" y="312" width="60" height="14" rx="7" fill="#DCFFF1"/>
+  <rect x="128" y="342" width="244" height="14" rx="7" fill="#B3BAC5"/>
+  <rect x="128" y="366" width="176" height="14" rx="7" fill="#DFE1E6"/>
+</svg>

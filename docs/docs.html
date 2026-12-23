@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — ClearGlossary for Confluence Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A–Z</span>
+        <span>ClearGlossary</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <span class="badge badge-blue">Documentation</span>
+    <h1>ClearGlossary Documentation</h1>
+    <p class="lead">Everything you need to install, populate, and use ClearGlossary in your Confluence Cloud spaces.</p>
+
+    <h2>1. Forge Modules Included</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Where it appears</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>confluence:spacePage</code></td>
+            <td>Space sidebar → <strong>ClearGlossary — Team Glossary</strong></td>
+            <td>Full A–Z directory, instant search, category &amp; status filters, Add/Edit/Delete terms, CSV import/export, and glossary health stats.</td>
+          </tr>
+          <tr>
+            <td><code>confluence:contentBylineItem</code></td>
+            <td>Top of every Confluence page → <strong>Glossary Terms on Page</strong></td>
+            <td>Scans the current page body (ADF) using strict word boundaries and lists every matching space glossary term and alias with occurrence counts.</td>
+          </tr>
+          <tr>
+            <td><code>macro</code></td>
+            <td>Page editor → <code>/ClearGlossary Term Card</code></td>
+            <td>Embeds a live definition card for a specific term or acronym directly inside any Confluence page.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Managing Terms &amp; Alias Conflicts</h2>
+    <p>Each term stores a primary name, optional aliases (comma-separated in the UI or semicolon-separated in CSV), a category, a <code>verified</code> or <code>draft</code> status, an owner, and a plain-text definition.</p>
+    <p>When adding or editing a term, ClearGlossary checks all existing primary terms and aliases case-insensitively so two teams cannot accidentally publish conflicting definitions for the same acronym.</p>
+
+    <h2>3. CSV Import &amp; Export Format</h2>
+    <p>ClearGlossary uses RFC-4180 compliant CSV with the following headers:</p>
+    <p><code>Term,Aliases,Category,Status,Definition,Owner,UpdatedAt</code></p>
+    <ul>
+      <li><strong>Aliases:</strong> Separate multiple aliases with <code>;</code> (for example, <code>Service Level Agreement; Uptime SLA</code>).</li>
+      <li><strong>Validation:</strong> Rows missing a Term or Definition are reported with row numbers; duplicate terms or alias conflicts are skipped with a clear warning.</li>
+      <li><strong>Formula safety:</strong> Leading <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> characters are neutralized on export and import to prevent spreadsheet formula injection.</li>
+    </ul>
+
+    <h2>4. Permissions Required</h2>
+    <ul>
+      <li><code>read:confluence-content.all</code> — Reads the current page body via Confluence REST API v2 when a user opens the <strong>Glossary Terms on Page</strong> byline item.</li>
+      <li><code>storage:app</code> — Stores your space glossary terms securely in Atlassian Forge Storage.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Pedro Carvalho · Day in Portugal · ClearGlossary for Confluence Cloud</div>
+      <div class="footer-links">
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

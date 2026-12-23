@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearGlossary — Team Glossary &amp; Acronyms Manager for Confluence Cloud</title>
+  <meta name="description" content="Keep engineering, product, finance, and operations terminology consistent across Confluence Cloud. A–Z directory, automatic page byline term scanner, Term Card macro, and CSV import/export. 100% Runs on Atlassian." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A–Z</span>
+        <span>ClearGlossary</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">Runs on Atlassian · Zero External Servers</span>
+    <h1>One shared glossary for every acronym and term in Confluence Cloud.</h1>
+    <p class="lead">
+      ClearGlossary gives your Confluence spaces an A–Z terminology directory, automatic page byline term detection, embeddable Term Card macros, and RFC-4180 CSV import/export — stored 100% inside Atlassian Forge with zero data egress.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="demo.html">Try Interactive Live Demo</a>
+      <a class="btn" href="docs.html">Read Documentation</a>
+      <a class="btn" href="security.html">Security &amp; Architecture</a>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom: 36px;">
+      <div class="card card-muted">
+        <div class="kpi-value">100% Forge</div>
+        <div class="kpi-label">Zero External Servers</div>
+      </div>
+      <div class="card card-muted">
+        <div class="kpi-value">2 Scopes</div>
+        <div class="kpi-label">Least-Privilege Manifest</div>
+      </div>
+      <div class="card card-muted">
+        <div class="kpi-value">Free ≤10</div>
+        <div class="kpi-label">Users Always Free</div>
+      </div>
+      <div class="card card-muted">
+        <div class="kpi-value">€1.00</div>
+        <div class="kpi-label">Per User / Month (11–100)</div>
+      </div>
+    </div>
+
+    <h2>Built for how real teams read Confluence</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Space A–Z Glossary Directory</h3>
+        <p>Filter by letter, category, or Verified vs. Draft status. Instant search matches primary terms, aliases, definitions, and owners — with case-insensitive duplicate and alias conflict detection.</p>
+      </div>
+      <div class="card">
+        <h3>Automatic Page Byline Scanner</h3>
+        <p>Open any Confluence page and click <strong>Glossary Terms on Page</strong> in the byline. ClearGlossary scans the page body with strict word boundaries so <code>API</code> matches <code>REST API</code> and never matches <code>rapid</code>.</p>
+      </div>
+      <div class="card">
+        <h3>ClearGlossary Term Card Macro</h3>
+        <p>Embed a live, styled definition card for any glossary term inside onboarding guides, RFCs, or runbooks. Update the term once in the space glossary and every card stays in sync.</p>
+      </div>
+      <div class="card">
+        <h3>CSV Bulk Import, Export &amp; Health</h3>
+        <p>Migrate existing spreadsheets in seconds with RFC-4180 CSV import validation, duplicate checks, formula-injection sanitization, and glossary health metrics showing unverified drafts.</p>
+      </div>
+    </div>
+
+    <h2>Simple, transparent pricing in €</h2>
+    <p style="color: var(--text-secondary); margin-top: 0;">Billed through Atlassian Marketplace alongside your Confluence Cloud subscription. Free forever for small teams up to 10 users.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User Tier</th>
+            <th>Monthly Price</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 – 10 users</strong></td>
+            <td><strong>€0.00 / month</strong></td>
+            <td>Free tier — full feature access</td>
+          </tr>
+          <tr>
+            <td><strong>11 – 100 users</strong></td>
+            <td><strong>€1.00 / user / month</strong></td>
+            <td>Standard B2B team tier</td>
+          </tr>
+          <tr>
+            <td><strong>101 – 250 users</strong></td>
+            <td><strong>€0.75 / user / month</strong></td>
+            <td>Volume discount applied automatically</td>
+          </tr>
+          <tr>
+            <td><strong>251 – 1,000 users</strong></td>
+            <td><strong>€0.45 / user / month</strong></td>
+            <td>Mid-market volume pricing</td>
+          </tr>
+          <tr>
+            <td><strong>1,001+ users</strong></td>
+            <td><strong>€0.25 / user / month</strong></td>
+            <td>Enterprise scale tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Runs on Atlassian architecture:</strong> ClearGlossary uses only <code>read:confluence-content.all</code> and <code>storage:app</code>. Your glossary terms and Confluence page text never leave Atlassian Cloud infrastructure.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does ClearGlossary send our Confluence page content to an external server?</h3>
+      <p>No. ClearGlossary runs 100% on Atlassian Forge. Page scanning executes inside Atlassian's Forge runtime and glossary terms are stored in Atlassian Forge Storage (<code>storage:app</code>) with zero outbound network requests.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does ClearGlossary avoid false acronym matches?</h3>
+      <p>The scanner uses strict word-boundary matching rather than naive substring search. Searching for <code>API</code> matches <code>REST API</code>, <code>(API)</code>, and <code>API-first</code>, while ignoring words like <code>rapid</code> or <code>capital</code>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can we import an existing Excel or Google Sheets glossary?</h3>
+      <p>Yes. Export your spreadsheet as CSV and paste or upload it in ClearGlossary. The RFC-4180 parser validates missing fields, skips duplicate terms or alias conflicts, and neutralizes spreadsheet formula-injection characters.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Who maintains ClearGlossary?</h3>
+      <p>ClearGlossary is built and maintained by <strong>Pedro Carvalho</strong> (<strong>Day in Portugal</strong>). Support requests are answered at <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Pedro Carvalho · Day in Portugal · ClearGlossary for Confluence Cloud</div>
+      <div class="footer-links">
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
