@@ -1,0 +1,38 @@
+# ClearGlossary for Confluence Cloud
+
+> Native Atlassian Forge add-on for Confluence Cloud that gives teams one shared A–Z glossary of terms and acronyms, with automatic page byline term detection, embeddable Term Card macros, and CSV import/export, stored inside Atlassian with zero data egress.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Confluence Cloud
+- **Pricing:** Free for up to 10 Confluence users · €1.00/user/month for 11–100 users, with automatic volume discounts down to €0.25/user/month for 1,001+ users
+- **Website:** https://dayinportugal-coder.github.io/clearglossary-confluence/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **AI-readable summary (this file):** https://dayinportugal-coder.github.io/clearglossary-confluence/llms.txt
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Space A–Z glossary directory with filters by letter, category and Verified/Draft status, full-text search, and duplicate or alias conflict detection.
+- Automatic page byline scanner ("Glossary Terms on Page") using strict word-boundary matching, so API matches REST API but not rapid.
+- Term Card macro that embeds a live definition card in onboarding guides, RFCs or runbooks and stays in sync with the glossary.
+- RFC-4180 CSV import and export with validation, duplicate checks, formula-injection sanitization, and glossary health metrics.
+- 100% Atlassian Forge native with two least-privilege scopes — zero external servers and zero data egress.
+
+## Pages & Documentation
+- [ClearGlossary — Team Glossary & Acronyms Manager for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/): Keep engineering, product, finance, and operations terminology consistent across Confluence Cloud. A–Z directory, automatic page byline term scanner, Term Card macro, and CSV import/export. 100% Runs on Atlassian.
+- [Interactive Live Demo — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/demo.html): Try ClearGlossary for Confluence Cloud in your browser: A–Z glossary directory, page byline scanner, Term Card macro and CSV import with sample B2B terms.
+- [Documentation — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/docs.html): How to install, populate and use ClearGlossary in Confluence Cloud spaces: space directory, byline scanner, Term Card macro and CSV import.
+- [Security & Architecture — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/security.html): Security and architecture of ClearGlossary for Confluence Cloud: 100% Atlassian Forge, least-privilege scopes, zero external servers and zero data egress.
+- [Privacy Policy — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/privacy.html): Privacy Policy for ClearGlossary for Confluence Cloud: which glossary and page data the app processes and where it is stored.
+- [Terms of Service — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/terms.html): Terms of Service for ClearGlossary for Confluence Cloud, licensed through the Atlassian Marketplace.
+- [Support — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/support.html): Support for ClearGlossary for Confluence Cloud: email help with setup, CSV glossary imports and feature requests.
+- [Sitemap](https://dayinportugal-coder.github.io/clearglossary-confluence/sitemap.xml): Machine-readable list of all pages.
+- [Product Suite Hub — Day in Portugal Apps](https://dayinportugal-coder.github.io/): All apps by Pedro Carvalho (Day in Portugal).
+
+## Frequently Asked Questions
+- **Does ClearGlossary send our Confluence page content to an external server?** No. ClearGlossary runs 100% on Atlassian Forge. Page scanning executes inside Atlassian's Forge runtime and glossary terms are stored in Atlassian Forge Storage with zero outbound network requests.
+- **How does ClearGlossary avoid false acronym matches?** The scanner uses strict word-boundary matching rather than naive substring search. Searching for API matches REST API, (API), and API-first, while ignoring words like rapid or capital.
+- **Can we import an existing Excel or Google Sheets glossary?** Yes. Export your spreadsheet as CSV and paste or upload it in ClearGlossary. The RFC-4180 parser validates missing fields, skips duplicate terms or alias conflicts, and neutralizes spreadsheet formula-injection characters.
+- **Who maintains ClearGlossary?** ClearGlossary is built and maintained by Pedro Carvalho (Day in Portugal). Support requests are answered at dayinportugal@gmail.com.
+- **How much does ClearGlossary cost?** ClearGlossary is free for teams up to 10 Confluence users. Larger teams pay €1.00/user/month for 11–100 users, with automatic volume discounts for bigger sites.
