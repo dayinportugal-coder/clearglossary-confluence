@@ -41,10 +41,11 @@ resources:
 permissions:
   scopes:
     - read:confluence-content.all
+    - read:page:confluence
     - storage:app
 app:
   licensing:
     enabled: true
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/0f22a050-a098-4673-b460-d916b09ac636
