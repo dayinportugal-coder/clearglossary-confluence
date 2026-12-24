@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <title>How to Build a Company Glossary in Confluence Cloud</title>
+  <meta name="description" content="Step-by-step: build and maintain a company glossary in Confluence Cloud with an A-Z directory, inline term highlighting, onboarding and governance.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-company-glossary-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearGlossary for Confluence Cloud">
+  <meta property="og:title" content="How to Build a Company Glossary in Confluence Cloud">
+  <meta property="og:description" content="Step-by-step: build and maintain a company glossary in Confluence Cloud with an A-Z directory, inline term highlighting, onboarding and governance.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-company-glossary-guide.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Build a Company Glossary in Confluence Cloud">
+  <meta name="twitter:description" content="Step-by-step: build and maintain a company glossary in Confluence Cloud with an A-Z directory, inline term highlighting, onboarding and governance.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .steps-list { padding-left: 22px; }
+    .steps-list li { margin-bottom: 10px; }
+    pre.template { background: var(--surface, #f7f8f9); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono, monospace); font-size: 13px; line-height: 1.55; }
+    .toc { background: var(--surface, #f7f8f9); border: 1px solid var(--border-subtle, #ebecf0); border-radius: 8px; padding: 12px 18px; font-size: 14px; margin: 0 0 28px; }
+    .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Build and Maintain a Company Glossary in Confluence Cloud",
+      "description": "Step-by-step: build and maintain a company glossary in Confluence Cloud with an A-Z directory, inline term highlighting, onboarding and governance.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/",
+        "email": "mailto:dayinportugal@gmail.com"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-company-glossary-guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearGlossary",
+          "item": "https://dayinportugal-coder.github.io/clearglossary-confluence/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Company Glossary Guide",
+          "item": "https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-company-glossary-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where should a company glossary live in Confluence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In one space that all employees can read, such as a company handbook or knowledge base space, so there is a single source of truth for terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do readers see definitions while reading a page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With ClearGlossary, the Glossary Terms on Page byline item lists glossary terms found on the page, and the Term Card macro embeds a live definition card inside the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we avoid two definitions for the same acronym?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give each term an owner, start new terms as Draft, and check aliases for conflicts. ClearGlossary checks new and edited terms against existing terms and aliases case-insensitively."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we import a glossary from a spreadsheet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export the spreadsheet as CSV and import it into ClearGlossary, which validates missing fields and skips duplicate terms or alias conflicts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does ClearGlossary cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearGlossary is free for teams up to 10 Confluence users. From 11 to 100 users it costs €1.00 per user per month, with volume discounts for larger sites."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to build and maintain a company glossary in Confluence Cloud",
+      "description": "Seven steps to plan, build, publish and govern a shared company glossary in Confluence Cloud.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Decide the scope and owner",
+          "text": "Choose one glossary space everyone can read and name a glossary owner plus department contributors."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Collect existing terms",
+          "text": "Gather terms from onboarding decks, spreadsheets and wiki pages into one table."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Build the A-Z directory",
+          "text": "Make terms browsable by first letter and searchable by keyword."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Make terms visible inside pages",
+          "text": "Use automatic term detection or Term Card macros so readers see definitions where they read."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Add the glossary to onboarding",
+          "text": "Link the directory from onboarding and highlight the acronyms new hires meet first."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Govern changes",
+          "text": "Use Draft and Verified status, owners and conflict checks to keep definitions consistent."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Import and export with CSV",
+          "text": "Import existing spreadsheets as CSV and export the glossary for backups or reviews."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A&ndash;Z</span>
+        <span>ClearGlossary</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearGlossary</a> &rsaquo;
+      <span>Company Glossary Guide</span>
+    </nav>
+
+    <span class="badge">Step-by-Step Guide</span>
+    <h1>How to Build and Maintain a Company Glossary in Confluence Cloud</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 7 min read</p>
+
+    <p class="lead">A shared glossary stops the same acronym from meaning three different things in engineering, sales and support. This guide walks Confluence admins through planning, structuring, publishing and governing a company glossary that people actually use.</p>
+
+    <h2>Step 1: Decide the Scope and Owner</h2>
+    <p>Start with one glossary space that everyone can read, for example a "Company Handbook" or "Knowledge Base" space. Name one <strong>glossary owner</strong> who approves new terms and resolves conflicts, and one contributor per department who proposes terms for their area.</p>
+    <ul>
+      <li>Include terms that are specific to your company, product or industry.</li>
+      <li>Skip general words that every employee already knows.</li>
+      <li>Record acronyms together with their spelled-out form, for example <em>SLA &mdash; Service Level Agreement</em>.</li>
+    </ul>
+
+    <h2>Step 2: Collect Existing Terms</h2>
+    <p>Most companies already have terminology spread across onboarding decks, spreadsheets and old wiki pages. Ask each department contributor for their list, then merge everything into one table with these columns:</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Column</th><th>Purpose</th><th>Example</th></tr></thead>
+      <tbody>
+          <tr><td>Term</td><td>Primary name or acronym</td><td>SLA</td></tr>
+          <tr><td>Aliases</td><td>Other spellings or spelled-out forms</td><td>Service Level Agreement; Uptime SLA</td></tr>
+          <tr><td>Category</td><td>Department or domain</td><td>Operations</td></tr>
+          <tr><td>Status</td><td>Verified or Draft</td><td>Verified</td></tr>
+          <tr><td>Definition</td><td>One or two plain sentences</td><td>The agreed response and resolution targets for support requests.</td></tr>
+          <tr><td>Owner</td><td>Person or team responsible</td><td>Support lead</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Step 3: Build the A&ndash;Z Directory</h2>
+    <p>Readers look up terms alphabetically, so the glossary should be browsable by first letter and searchable by keyword. You have two common options:</p>
+    <ul>
+      <li><strong>Manual:</strong> one Confluence page per letter, each with a table. This works for small lists but needs manual edits on every change, and links break when pages move.</li>
+      <li><strong>With ClearGlossary:</strong> the space sidebar page <em>ClearGlossary &mdash; Team Glossary</em> shows a full A&ndash;Z directory with instant search and filters by letter, category and Verified or Draft status.</li>
+    </ul>
+
+    <h2>Step 4: Make Terms Visible Inside Everyday Pages</h2>
+    <p>A glossary only helps if readers find definitions where they read. Two patterns work well:</p>
+    <ul>
+      <li><strong>Automatic detection:</strong> the ClearGlossary byline item <em>Glossary Terms on Page</em> scans the page and lists matching glossary terms and aliases with occurrence counts. It uses strict word-boundary matching, so <em>API</em> matches "REST API" but not "rapid".</li>
+      <li><strong>Explicit term cards:</strong> insert the <em>/ClearGlossary Term Card</em> macro to embed a live definition card in onboarding guides, RFCs or runbooks. The card stays in sync with the glossary.</li>
+    </ul>
+
+    <h2>Step 5: Add the Glossary to Onboarding</h2>
+    <ol class="steps-list">
+      <li>Link the A&ndash;Z directory from your onboarding checklist page.</li>
+      <li>Add Term Cards for the 10&ndash;20 acronyms new hires meet in their first week.</li>
+      <li>Ask new hires to flag terms they did not understand; these are your best candidates for new entries.</li>
+      <li>Review the onboarding glossary list every quarter with the people team.</li>
+    </ol>
+
+    <h2>Step 6: Govern Changes</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Rule</th><th>Why it matters</th></tr></thead>
+      <tbody>
+          <tr><td>Every term has an owner</td><td>Someone is accountable for keeping the definition correct.</td></tr>
+          <tr><td>New terms start as Draft</td><td>Contributors can propose terms without publishing unchecked definitions.</td></tr>
+          <tr><td>The glossary owner approves Verified status</td><td>One person checks wording and conflicts.</td></tr>
+          <tr><td>Aliases are checked for conflicts</td><td>Two teams cannot publish different meanings for the same acronym unnoticed.</td></tr>
+          <tr><td>Definitions are reviewed twice a year</td><td>Product names and processes change over time.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>ClearGlossary checks new and edited terms against existing primary terms and aliases, case-insensitively, so conflicting definitions are caught when they are added.</p>
+
+    <h2>Step 7: Import and Export with CSV</h2>
+    <p>If your terms live in Excel or Google Sheets, export them as CSV. ClearGlossary imports RFC-4180 CSV with the headers <code>Term,Aliases,Category,Status,Definition,Owner,UpdatedAt</code>, reports rows missing a Term or Definition, skips duplicates and alias conflicts, and can export the glossary back to CSV. See the <a href="confluence-acronyms-glossary-template.html">acronym and terminology template</a> for a ready-to-use file.</p>
+
+    <div class="callout">
+      <strong>See it working:</strong> open the <a href="demo.html">interactive ClearGlossary demo</a>, or read the <a href="docs.html">setup documentation</a>.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Where should a company glossary live in Confluence?</summary>
+        <p>In one space that all employees can read, such as a company handbook or knowledge base space, so there is a single source of truth for terms.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do readers see definitions while reading a page?</summary>
+        <p>With ClearGlossary, the Glossary Terms on Page byline item lists glossary terms found on the page, and the Term Card macro embeds a live definition card inside the page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do we avoid two definitions for the same acronym?</summary>
+        <p>Give each term an owner, start new terms as Draft, and check aliases for conflicts. ClearGlossary checks new and edited terms against existing terms and aliases case-insensitively.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we import a glossary from a spreadsheet?</summary>
+        <p>Yes. Export the spreadsheet as CSV and import it into ClearGlossary, which validates missing fields and skips duplicate terms or alias conflicts.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does ClearGlossary cost?</summary>
+        <p>ClearGlossary is free for teams up to 10 Confluence users. From 11 to 100 users it costs €1.00 per user per month, with volume discounts for larger sites.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="index.html">ClearGlossary Overview &amp; Pricing (&euro;)</a></h3>
+        <p>A&ndash;Z glossary directory, page byline term scanner, Term Card macro and CSV import/export.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearGlossary Demo</a></h3>
+        <p>Try the glossary directory, byline scanner, Term Card macro and CSV import with sample terms.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-acronyms-glossary-template.html">Confluence Acronym &amp; Terminology Template</a></h3>
+        <p>Ready-to-use columns, CSV schema and team contribution rules.</p>
+      </div>
+      <div class="card">
+        <h3><a href="clearglossary-vs-manual-confluence-glossary.html">ClearGlossary vs. Manual Confluence Glossary Tables</a></h3>
+        <p>Compare inline term cards, CSV import/export and Forge architecture.</p>
+      </div>
+      <div class="card">
+        <h3><a href="docs.html">ClearGlossary Documentation</a></h3>
+        <p>Install, populate and use the glossary in your spaces.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>All Jira, Confluence, monday.com and Google Sheets apps by Pedro Carvalho (Day in Portugal).</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Pedro Carvalho &middot; Day in Portugal &middot; ClearGlossary for Confluence Cloud</div>
+      <div class="footer-links">
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

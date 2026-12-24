@@ -10,7 +10,7 @@
 - **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
 - **AI-readable summary (this file):** https://dayinportugal-coder.github.io/clearglossary-confluence/llms.txt
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ## Key Capabilities
 - Space A–Z glossary directory with filters by letter, category and Verified/Draft status, full-text search, and duplicate or alias conflict detection.
@@ -29,6 +29,11 @@
 - [Support — ClearGlossary for Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/support.html): Support for ClearGlossary for Confluence Cloud: email help with setup, CSV glossary imports and feature requests.
 - [Sitemap](https://dayinportugal-coder.github.io/clearglossary-confluence/sitemap.xml): Machine-readable list of all pages.
 - [Product Suite Hub — Day in Portugal Apps](https://dayinportugal-coder.github.io/): All apps by Pedro Carvalho (Day in Portugal).
+
+## Guides & Templates (High-Intent)
+- [How to Build a Company Glossary in Confluence Cloud](https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-company-glossary-guide.html): Step-by-step: build and maintain a company glossary in Confluence Cloud with an A-Z directory, inline term highlighting, onboarding and governance.
+- [Confluence Acronym & Terminology Glossary Template](https://dayinportugal-coder.github.io/clearglossary-confluence/confluence-acronyms-glossary-template.html): A ready-to-use Confluence acronym and terminology directory template with CSV columns for bulk import, example rows and team contribution rules.
+- [ClearGlossary vs Manual Confluence Glossary Tables](https://dayinportugal-coder.github.io/clearglossary-confluence/clearglossary-vs-manual-confluence-glossary.html): Compare ClearGlossary with manual Confluence glossary tables and heavy knowledge apps: inline term cards, CSV import/export, Forge hosting and EUR prices.
 
 ## Frequently Asked Questions
 - **Does ClearGlossary send our Confluence page content to an external server?** No. ClearGlossary runs 100% on Atlassian Forge. Page scanning executes inside Atlassian's Forge runtime and glossary terms are stored in Atlassian Forge Storage with zero outbound network requests.

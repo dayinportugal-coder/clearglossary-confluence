@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <title>ClearGlossary vs Manual Confluence Glossary Tables</title>
+  <meta name="description" content="Compare ClearGlossary with manual Confluence glossary tables and heavy knowledge apps: inline term cards, CSV import/export, Forge hosting and EUR prices.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearglossary-confluence/clearglossary-vs-manual-confluence-glossary.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearGlossary for Confluence Cloud">
+  <meta property="og:title" content="ClearGlossary vs Manual Confluence Glossary Tables">
+  <meta property="og:description" content="Compare ClearGlossary with manual Confluence glossary tables and heavy knowledge apps: inline term cards, CSV import/export, Forge hosting and EUR prices.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearglossary-confluence/clearglossary-vs-manual-confluence-glossary.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ClearGlossary vs Manual Confluence Glossary Tables">
+  <meta name="twitter:description" content="Compare ClearGlossary with manual Confluence glossary tables and heavy knowledge apps: inline term cards, CSV import/export, Forge hosting and EUR prices.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .steps-list { padding-left: 22px; }
+    .steps-list li { margin-bottom: 10px; }
+    pre.template { background: var(--surface, #f7f8f9); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono, monospace); font-size: 13px; line-height: 1.55; }
+    .toc { background: var(--surface, #f7f8f9); border: 1px solid var(--border-subtle, #ebecf0); border-radius: 8px; padding: 12px 18px; font-size: 14px; margin: 0 0 28px; }
+    .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ClearGlossary vs. Manual Confluence Tables and Heavy Knowledge Apps",
+      "description": "Compare ClearGlossary with manual Confluence glossary tables and heavy knowledge apps: inline term cards, CSV import/export, Forge hosting and EUR prices.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/",
+        "email": "mailto:dayinportugal@gmail.com"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearglossary-confluence/clearglossary-vs-manual-confluence-glossary.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearGlossary",
+          "item": "https://dayinportugal-coder.github.io/clearglossary-confluence/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ClearGlossary vs. Manual Glossaries",
+          "item": "https://dayinportugal-coder.github.io/clearglossary-confluence/clearglossary-vs-manual-confluence-glossary.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why not keep the glossary as a Confluence table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A manual table works for a few terms, but definitions drift between pages, readers must leave the page to look terms up, and sorting and bulk edits are manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ClearGlossary send glossary data to external servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ClearGlossary runs 100% on Atlassian Forge, stores terms in Atlassian Forge Storage and makes zero outbound network requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ClearGlossary import our existing spreadsheet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export it as CSV and paste or upload it in ClearGlossary. The parser validates missing fields and skips duplicate terms or alias conflicts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does ClearGlossary cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearGlossary is free for up to 10 Confluence users. From 11 to 100 users it costs €1.00 per user per month, down to €0.25 per user per month for 1,001 or more users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the term scanner avoid false matches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses strict word-boundary matching, so API matches REST API or API-first but not rapid or capital."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to compare Confluence glossary options",
+      "description": "Five questions to ask when choosing between manual glossary tables, ClearGlossary and larger knowledge apps.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Inline definitions",
+          "text": "Does it show definitions inside the pages people already read?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Conflict detection",
+          "text": "Does it detect conflicting terms and aliases?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "CSV import and export",
+          "text": "Can we import and export our existing spreadsheet as CSV?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Data location",
+          "text": "Does any glossary or page data leave Atlassian Cloud?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Price for our tier",
+          "text": "What does it cost for our user tier, in euros?"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A&ndash;Z</span>
+        <span>ClearGlossary</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearGlossary</a> &rsaquo;
+      <span>ClearGlossary vs. Manual Glossaries</span>
+    </nav>
+
+    <span class="badge">Comparison Guide</span>
+    <h1>ClearGlossary vs. Manual Confluence Tables and Heavy Knowledge Apps</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">Teams usually start a glossary as a Confluence table and later look for a dedicated app. This comparison shows what manual tables cost in maintenance, what to check in larger knowledge apps, and how ClearGlossary handles terms inside Confluence Cloud.</p>
+
+    <h2>How Manual Glossary Tables Break Down</h2>
+    <ul>
+      <li><strong>Definitions drift:</strong> the same acronym gets defined differently on different pages.</li>
+      <li><strong>No discovery:</strong> readers must know the glossary page exists and leave the page they are reading.</li>
+      <li><strong>Manual upkeep:</strong> sorting, letter pages and cross-links are maintained by hand.</li>
+      <li><strong>Spreadsheet round-trips:</strong> bulk edits in Excel need careful copy-paste back into Confluence.</li>
+    </ul>
+
+    <h2>Side-by-Side Comparison</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Capability</th><th>Manual Confluence table</th><th>ClearGlossary</th><th>Heavy knowledge / terminology apps</th></tr></thead>
+      <tbody>
+          <tr><td>A&ndash;Z directory with search</td><td>Manual letter pages</td><td>Yes, with filters by letter, category and status</td><td>Varies by product</td></tr>
+          <tr><td>Inline definitions on pages</td><td>Manual links</td><td>Page byline term scanner and Term Card macro</td><td>Varies by product</td></tr>
+          <tr><td>Duplicate / alias conflict checks</td><td>Manual</td><td>Case-insensitive checks on terms and aliases</td><td>Varies by product</td></tr>
+          <tr><td>CSV import and export</td><td>Copy-paste</td><td>RFC-4180 CSV with validation</td><td>Varies by product</td></tr>
+          <tr><td>Draft and Verified workflow</td><td>Manual labels</td><td>Verified / Draft status per term</td><td>Varies by product</td></tr>
+          <tr><td>Data hosting</td><td>Inside Confluence</td><td>100% Atlassian Forge, zero external servers</td><td>Depends on the vendor; ask about data egress</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: 13px; color: var(--text-muted);">Features of third-party apps differ between vendors and change over time. Check each vendor's current Marketplace listing before you decide.</p>
+
+    <h2>Inline Term Cards and Page Scanning</h2>
+    <p>ClearGlossary adds the <em>Glossary Terms on Page</em> byline item, which scans the current page with strict word-boundary matching and lists matching terms and aliases with occurrence counts. The <em>/ClearGlossary Term Card</em> macro embeds a live definition card that stays in sync with the glossary, so updating a definition once updates every card.</p>
+
+    <h2>Runs on Atlassian, with Two Scopes</h2>
+    <p>ClearGlossary uses only <code>read:confluence-content.all</code> and <code>storage:app</code>. Glossary terms are stored in Atlassian Forge Storage, and page scanning runs inside the Forge runtime with zero outbound network requests. That keeps the security review short.</p>
+
+    <h2>ClearGlossary Pricing in Euros (&euro;)</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Confluence user tier</th><th>Monthly price</th><th>Notes</th></tr></thead>
+      <tbody>
+          <tr><td>1&ndash;10 users</td><td><strong>&euro;0.00 / month</strong></td><td>Free tier, full feature access</td></tr>
+          <tr><td>11&ndash;100 users</td><td><strong>&euro;1.00</strong> / user / month</td><td>Standard B2B team tier</td></tr>
+          <tr><td>101&ndash;250 users</td><td><strong>&euro;0.75</strong> / user / month</td><td>Volume discount applied automatically</td></tr>
+          <tr><td>251&ndash;1,000 users</td><td><strong>&euro;0.45</strong> / user / month</td><td>Mid-market volume pricing</td></tr>
+          <tr><td>1,001+ users</td><td><strong>&euro;0.25</strong> / user / month</td><td>Enterprise scale tier</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: 13px; color: var(--text-muted);">Prices in euros (&euro;), billed through Atlassian Marketplace. We do not quote competitor prices because they change and depend on tier and billing period.</p>
+
+    <h2>Questions to Ask Any Glossary Vendor</h2>
+    <ol class="steps-list">
+      <li>Does it show definitions inside the pages people already read?</li>
+      <li>Does it detect conflicting terms and aliases?</li>
+      <li>Can we import and export our existing spreadsheet as CSV?</li>
+      <li>Does any glossary or page data leave Atlassian Cloud?</li>
+      <li>What does it cost for our user tier, in euros?</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Compare hands-on:</strong> try the <a href="demo.html">interactive ClearGlossary demo</a> with sample B2B terms before you decide.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Why not keep the glossary as a Confluence table?</summary>
+        <p>A manual table works for a few terms, but definitions drift between pages, readers must leave the page to look terms up, and sorting and bulk edits are manual.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does ClearGlossary send glossary data to external servers?</summary>
+        <p>No. ClearGlossary runs 100% on Atlassian Forge, stores terms in Atlassian Forge Storage and makes zero outbound network requests.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can ClearGlossary import our existing spreadsheet?</summary>
+        <p>Yes. Export it as CSV and paste or upload it in ClearGlossary. The parser validates missing fields and skips duplicate terms or alias conflicts.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does ClearGlossary cost?</summary>
+        <p>ClearGlossary is free for up to 10 Confluence users. From 11 to 100 users it costs €1.00 per user per month, down to €0.25 per user per month for 1,001 or more users.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does the term scanner avoid false matches?</summary>
+        <p>It uses strict word-boundary matching, so API matches REST API or API-first but not rapid or capital.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="index.html">ClearGlossary Overview &amp; Pricing (&euro;)</a></h3>
+        <p>A&ndash;Z glossary directory, page byline term scanner, Term Card macro and CSV import/export.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearGlossary Demo</a></h3>
+        <p>Try the glossary directory, byline scanner, Term Card macro and CSV import with sample terms.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-company-glossary-guide.html">How to Build a Company Glossary in Confluence</a></h3>
+        <p>A&ndash;Z structure, inline term highlighting, onboarding workflow and governance.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-acronyms-glossary-template.html">Confluence Acronym &amp; Terminology Template</a></h3>
+        <p>Ready-to-use columns, CSV schema and team contribution rules.</p>
+      </div>
+      <div class="card">
+        <h3><a href="security.html">ClearGlossary Security &amp; Architecture</a></h3>
+        <p>Forge hosting, least-privilege scopes and zero data egress.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>All Jira, Confluence, monday.com and Google Sheets apps by Pedro Carvalho (Day in Portugal).</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Pedro Carvalho &middot; Day in Portugal &middot; ClearGlossary for Confluence Cloud</div>
+      <div class="footer-links">
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
